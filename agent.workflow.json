@@ -1,0 +1,49 @@
+{
+  "$schema": "https://sdkwork.com/schemas/agent-workflow.schema.json",
+  "schemaVersion": "2026-06-06.agent.workflow.v1",
+  "workflowRole": "ci-only",
+  "app": {
+    "id": "sdkwork-rpc-framework",
+    "repository": "sdkwork-ai/sdkwork-rpc-framework"
+  },
+  "release": {
+    "artifactPrefix": "sdkwork-rpc-framework",
+    "defaultVersion": "0.1.0"
+  },
+  "toolchains": {
+    "rust": "stable",
+    "node": "22",
+    "pnpm": "10.33.0"
+  },
+  "dependencies": [
+    {
+      "id": "sdkwork-specs",
+      "repository": "sdkwork-ai/sdkwork-specs"
+    },
+    {
+      "id": "sdkwork-discovery",
+      "repository": "sdkwork-ai/sdkwork-discovery"
+    },
+    {
+      "id": "sdkwork-appbase",
+      "repository": "sdkwork-ai/sdkwork-appbase"
+    },
+    {
+      "id": "sdkwork-utils",
+      "repository": "sdkwork-ai/sdkwork-utils"
+    }
+  ],
+  "ci": {
+    "rust": {
+      "commands": [
+        "cargo fmt --all -- --check",
+        "cargo test --workspace",
+        "cargo clippy --workspace -- -D warnings",
+        "cargo audit --deny warnings",
+        "node ../sdkwork-specs/tools/check-rpc-framework-standard.mjs",
+        "node ../sdkwork-specs/tools/check-discovery-standard.mjs || true"
+      ]
+    }
+  },
+  "targets": []
+}
